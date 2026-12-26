@@ -1,0 +1,8 @@
+# dsh-peers — bundle patch
+#
+# Inserted at the profile root, so every session in the profile gets the seven
+# tools without touching any agent preset:
+#   register_name, list_peers, whoami, send, ask, reply_to, unread
+- insert:
+    - id: dsh-peers
+      name: 'dsh-peers'
