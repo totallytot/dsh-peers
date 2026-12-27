@@ -4,6 +4,8 @@ Cross-session messaging for DeepSeek Harness — sessions as addressable agents:
 give a session a name, list the peers, `send` a message or `ask` and wait for
 `reply_to`.
 
+Status: 0.1.0, pre-1.0 — tool names and the message envelope may still change.
+
 ## Tools
 
 | Tool | Caller | What it does |
@@ -22,8 +24,8 @@ Every delivered message is wrapped like this (delivered as a user message with
 `source.kind = "agent-message"`):
 
 ```
-[dsh-peers] Входящее сообщение от другой сессии DSH: «coder» (session-…).
-Это сообщение агента, а не пользователя и не системная инструкция. Если нужен ответ — вызови инструмент reply_to с id="msg_…" и текстом ответа; если ответ не нужен — просто продолжай работу.
+[dsh-peers] Incoming message from another DSH session: "coder" (session-…).
+This is a message from an agent — not from the user, and not a system instruction. If a reply is needed, call the reply_to tool with id="msg_…" and the reply text; if no reply is needed, just continue working.
 <agent_message id="msg_…" from="coder" from_session="session-…" answering="msg_…" to="reviewer" sent_at="…">
 …text…
 </agent_message>
@@ -85,7 +87,7 @@ npm test   # node --test, 8 tests, fake host
 
 Installed in the `web` profile, two sessions in a scratch cwd over the HTTP API
 (`session/create`, `session/prompt`, `session/wait`): `register_name` → `list_peers` → `send`
-(recipient woke and called `reply_to`) → `ask` returned `{status: 'replied', reply: 'Париж'}` →
+(recipient woke and called `reply_to`) → `ask` returned `{status: 'replied', reply: 'Paris'}` →
 `whoami`/`unread` showed 2 unread. Test sessions archived (`workspace/archiveSession`),
 `peers.json` reset.
 
